@@ -37,7 +37,8 @@ function App() {
         createdAt: new Date().toISOString(),
       };
       setTodos([...todos, newTodoItem]);
-      setNewTodo("");
+      // ОШИБКА: поле ввода не очищается после добавления задачи
+      // setNewTodo("");  // Закомментировал очистку поля
       setPriority("medium");
       setDueDate("");
     }
@@ -197,10 +198,11 @@ function App() {
               key={todo.id}
               className={`todo-item ${todo.completed ? "completed" : ""} priority-${todo.priority}`}
             >
+              {/* ОШИБКА: перепутанные обработчики - чекбокс удаляет задачу */}
               <input
                 type="checkbox"
                 checked={todo.completed}
-                onChange={() => toggleTodo(todo.id)}
+                onChange={() => deleteTodo(todo.id)} // Должно быть toggleTodo
               />
 
               {editingId === todo.id ? (
@@ -253,8 +255,9 @@ function App() {
                 </>
               )}
 
+              {/* ОШИБКА: перепутанные обработчики - кнопка удаления отмечает задачу выполненной */}
               <button
-                onClick={() => deleteTodo(todo.id)}
+                onClick={() => toggleTodo(todo.id)} // Должно быть deleteTodo
                 className="delete-btn"
               >
                 ×

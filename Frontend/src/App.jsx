@@ -2,11 +2,7 @@ import React, { useState } from "react";
 import "./App.css";
 
 function App() {
-  const [todos, setTodos] = useState([
-    { id: 1, text: "Изучить React", completed: false },
-    { id: 2, text: "Создать ToDo приложение", completed: true },
-    { id: 3, text: "Настроить WebStorm", completed: false },
-  ]);
+  const [todos, setTodos] = useState([]);
 
   const [newTodo, setNewTodo] = useState("");
 
